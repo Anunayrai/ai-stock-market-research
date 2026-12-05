@@ -611,7 +611,25 @@ def predict_next_session(ticker: str):
             status_code=502,
             detail=f"Prediction failed: {str(error)[:300]}"
         )
+@app.get("/search/{query}")
+def search_stocks(query: str):
+    try:
+        results = yf.Search(query, max_results=10).quotes
 
+        suggestions = []
+
+        for stock in results:
+            if stock.get("quoteType") == "EQUITY":
+                suggestions.append({
+                    "name": stock.get("longname") or stock.get("shortname"),
+                    "ticker": stock.get("symbol"),
+                    "exchange": stock.get("exchange"),
+                })
+
+        return {"results": suggestions}
+
+    except Exception as e:
+        return {"results": [], "error": str(e)}
 
 
    
