@@ -1,0 +1,13 @@
+
+fastapi
+uvicorn
+yfinance
+pandas
+numpy
+scikit-learn
+python-dotenv
+google-genai
+pydantic
+plotly
+requests
+streamlit
